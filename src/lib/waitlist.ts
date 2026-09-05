@@ -27,6 +27,7 @@ export function normalizePhone(value: string): string | null {
 export function normalizeInstagramHandle(value: string): string | null {
   const handle = value.trim().replace(/^@+/, '').toLowerCase()
 
+  if (!handle) return ''
   if (!/^[a-z0-9._]{1,30}$/.test(handle)) return null
 
   return handle
@@ -53,11 +54,8 @@ export function validateWaitlistInput(input: WaitlistInput): ValidationResult {
     }
   }
 
-  if (!instagramHandle) {
-    return {
-      ok: false,
-      message: 'Enter a valid Instagram handle, without the @ sign.',
-    }
+  if (instagramHandle === null) {
+    return { ok: false, message: 'Enter a valid Instagram handle, or leave it blank.' }
   }
 
   return { ok: true, value: { name, email, phone, instagramHandle } }

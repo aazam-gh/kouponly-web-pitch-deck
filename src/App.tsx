@@ -2,25 +2,18 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'rea
 import {
   founders,
   marketStats,
-  navigation,
   problemStatements,
   projectionYears,
   verificationSteps,
   type Founder,
 } from './content'
 
-// The previous investor presentation components remain below for route history; the
-// public route now renders StudentHome and the shared non-home routes still use them.
+// The original investor presentation remains available on /investors while the public
+// route is a student-first product page.
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
-const totalSections = 6
+const totalSections = 10
 const TURNSTILE_SITE_KEY = '0x4AAAAAAEEg3HHvHgQf9Z5K'
-const kouponlySocials = [
-  { label: 'Instagram · @kouponly', href: 'https://www.instagram.com/kouponly/' },
-  { label: 'Instagram · @kouponly.in', href: 'https://www.instagram.com/kouponly.in/' },
-  { label: 'LinkedIn · Kouponly', href: 'https://www.linkedin.com/company/kouponly/' },
-]
-
 declare global {
   interface Window {
     turnstile?: {
@@ -95,7 +88,21 @@ function InvestorSection({
   )
 }
 
-function SiteHeader({ activeSection }: { activeSection: string }) {
+const investorNavigation = [
+  { label: 'Overview', target: 'slide-1' },
+  { label: 'Problem', target: 'slide-2' },
+  { label: 'Solution', target: 'slide-3' },
+  { label: 'Market', target: 'slide-4' },
+  { label: 'Contact', target: 'slide-10' },
+]
+
+function SiteHeader({
+  activeSection,
+  items = investorNavigation,
+}: {
+  activeSection: string
+  items?: Array<{ label: string; target: string; href?: string }>
+}) {
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
@@ -116,7 +123,7 @@ function SiteHeader({ activeSection }: { activeSection: string }) {
           <span />
         </button>
         <nav className="site-nav" id="site-navigation" aria-label="Investor overview">
-          {navigation.map((item) => {
+          {items.map((item) => {
             const href = item.href ?? `#${item.target}`
             return (
               <a
@@ -704,14 +711,16 @@ function WaitlistPage() {
           <Brand />
         </a>
         <a className="waitlist-header__back" href="/">
-          Investor overview <span aria-hidden="true">↗</span>
+          Back to Kouponly <span aria-hidden="true">↗</span>
         </a>
       </header>
       <main className="waitlist-main">
         <section className="waitlist-intro" aria-labelledby="waitlist-title">
           <p className="kicker">Kouponly is coming</p>
-          <h1 id="waitlist-title">Your next student essential.</h1>
-          <p>Join the waitlist and be first to experience India’s student super app.</p>
+          <h1 id="waitlist-title">Get early access to Kouponly.</h1>
+          <p>
+            Get student-only deals and opportunities when Kouponly launches in your city.
+          </p>
           <div className="waitlist-count" aria-live="polite">
             <strong>{count === null ? '—' : count.toLocaleString()}</strong>
             <span>people have joined the waitlist</span>
@@ -720,34 +729,7 @@ function WaitlistPage() {
         <section className="waitlist-card" aria-labelledby="waitlist-form-title">
           {status === 'success' ? (
             <div className="waitlist-confirmation" role="status">
-              <div className="waitlist-card__topline">
-                <span>Early access confirmed</span>
-                <span aria-hidden="true">✓</span>
-              </div>
-              <p className="kicker">You’re in</p>
-              <h2 id="waitlist-form-title">You’re on the list.</h2>
-              <p>
-                Thanks for joining Kouponly. Follow along for launch updates, early access
-                news, and what’s next.
-              </p>
-              <div
-                className="waitlist-confirmation__socials"
-                aria-label="Follow Kouponly"
-              >
-                {kouponlySocials.map((social) => (
-                  <a
-                    key={social.href}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {social.label} <span aria-hidden="true">↗</span>
-                  </a>
-                ))}
-              </div>
-              <a className="waitlist-confirmation__home" href="/">
-                Back to Kouponly <span aria-hidden="true">↗</span>
-              </a>
+              <h2 id="waitlist-form-title">Congratulations, you're in the waitlist.</h2>
             </div>
           ) : (
             <>
@@ -756,7 +738,7 @@ function WaitlistPage() {
                 <span aria-hidden="true">01</span>
               </div>
               <h2 id="waitlist-form-title">Save your spot.</h2>
-              <p>Be first to hear when Kouponly launches near you.</p>
+              <p>We’ll let you know when it launches near you.</p>
               <form id="waitlist-form" className="waitlist-form" onSubmit={handleSubmit}>
                 <div className="waitlist-form__trap" aria-hidden="true">
                   <label htmlFor="website">Website</label>
@@ -822,19 +804,18 @@ function WaitlistPage() {
                       required
                     />
                   </span>
-                  <small>Select your country, then enter your mobile number.</small>
+                  <small>Choose a country code, then enter your number.</small>
                 </label>
                 <label>
-                  Instagram handle
+                  Instagram handle <span className="optional-label">(optional)</span>
                   <input
                     name="instagramHandle"
                     type="text"
                     autoComplete="off"
                     placeholder="yourhandle"
                     maxLength={30}
-                    required
                   />
-                  <small>Enter it without the @ sign.</small>
+                  <small>Leave blank if you prefer.</small>
                 </label>
                 <div className="waitlist-form__verification">
                   <div className="waitlist-form__turnstile" ref={turnstileContainerRef} />
@@ -867,8 +848,8 @@ function WaitlistPage() {
                       : 'Waiting for verification…'}
                 </button>
                 <p className="waitlist-form__notice">
-                  We use your details to contact you about the giveaway and Kouponly
-                  launch updates. Read our <a href="/privacy">privacy policy</a>.
+                  No spam. We’ll only contact you about Kouponly. Read our{' '}
+                  <a href="/privacy">privacy policy</a>.
                 </p>
                 <p className="waitlist-form__instagram">
                   Follow{' '}
@@ -933,16 +914,16 @@ function PrivacyPage() {
             <h2>What we collect</h2>
             <p>
               When you join the waitlist, we collect your name, email address, mobile
-              number, and Instagram handle. Our signup form also uses Cloudflare Turnstile
-              to help prevent spam and abuse.
+              number, and optional Instagram handle. Our signup form also uses Cloudflare
+              Turnstile to help prevent spam and abuse.
             </p>
           </section>
           <section>
             <h2>How we use it</h2>
             <p>
-              We use these details to manage the waitlist, contact you about the giveaway
-              and Kouponly launch updates, and protect the form from fraudulent signups.
-              We do not sell your personal information.
+              We use these details to manage the waitlist, contact you about Kouponly
+              launch updates, and protect the form from fraudulent signups. We do not sell
+              your personal information.
             </p>
           </section>
           <section>
@@ -1016,148 +997,303 @@ function EcosystemSection({
   )
 }
 
-function StudentHome() {
-  useEffect(() => {
-    const sections = document.querySelectorAll<HTMLElement>('.student-home .ecosystem-section')
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-revealed')
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' },
-    )
-
-    sections.forEach((section) => observer.observe(section))
-    return () => observer.disconnect()
-  }, [])
-
+function BrandsPage() {
   return (
-    <div className="student-home">
+    <div className="secondary-page brands-page">
+      <a className="skip-link" href="#brands-content">
+        Skip to content
+      </a>
+      <header className="secondary-header">
+        <a className="student-header__logo" href="/">
+          <Brand dark />
+        </a>
+        <a className="student-header__cta" href="mailto:info@kouponly.in">
+          Talk to the team ↗
+        </a>
+      </header>
+      <main id="brands-content">
+        <section className="secondary-hero">
+          <p className="eyebrow">For brands</p>
+          <h1>Reach verified students without wasting your marketing budget.</h1>
+          <p>
+            Put relevant offers and experiences in front of students ready to discover
+            them.
+          </p>
+          <a className="ecosystem-button" href="mailto:info@kouponly.in">
+            Partner with Kouponly ↗
+          </a>
+        </section>
+        <section className="secondary-grid">
+          <article>
+            <span>01</span>
+            <h2>Reach the right audience</h2>
+            <p>Show up where verified students discover value.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h2>Make offers easy to find</h2>
+            <p>Promote student deals and experiences in one place.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h2>Build lasting affinity</h2>
+            <p>Turn a timely discount into a lasting relationship.</p>
+          </article>
+        </section>
+      </main>
+      <footer className="student-footer">
+        <Brand dark />
+        <span>
+          Questions? <a href="mailto:info@kouponly.in">info@kouponly.in</a>
+        </span>
+      </footer>
+    </div>
+  )
+}
+
+function InvestorsPage() {
+  const [activeSection] = useState('slide-1')
+  return (
+    <div className="investor-page">
+      <SiteHeader activeSection={activeSection} items={investorNavigation} />
+      <main>
+        <Intro />
+        <Problem />
+        <Solution />
+        <Market />
+        <Verification />
+        <FounderProfile founder={founders[0]} number={6} />
+        <Ask />
+        <Projections />
+        <FounderProfile founder={founders[1]} number={9} />
+        <Contact />
+      </main>
+      <SiteFooter />
+    </div>
+  )
+}
+
+function StudentHome() {
+  return (
+    <div className="redesign-home">
       <a className="skip-link" href="#main-content">
         Skip to Kouponly
       </a>
-      <header className="student-header">
-        <a className="student-header__logo" href="#slide-1" aria-label="Kouponly home">
+      <header className="redesign-header">
+        <a className="redesign-header__logo" href="#hero" aria-label="Kouponly home">
           <Brand dark />
         </a>
-        <nav className="student-header__nav" id="student-navigation" aria-label="Kouponly overview">
-          {navigation.slice(0, 4).map((item) => (
-            <a key={item.label} href={item.href ?? `#${item.target}`}>
-              {item.label}
-            </a>
-          ))}
-        </nav>
-        <div className="student-header__actions">
-          <a className="student-header__cta" href="/waitlist">
-            Join the waitlist <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+        <a className="redesign-header__cta" href="/waitlist">
+          Join the waitlist
+        </a>
       </header>
 
       <main id="main-content">
-        <EcosystemSection number={1} label="The student super-app" hideLabel className="ecosystem-hero">
-          <div className="ecosystem-hero__copy">
-            <p className="eyebrow">The super-app for students</p>
-            <h1>Your student life, <em>in one place.</em></h1>
-            <p className="ecosystem-hero__lede">
-              Save on what you already do. Find what’s next. Earn from what you know.
-              Grow into what’s next.
-            </p>
-            <a className="ecosystem-button" href="/waitlist">
-              Be first in line <span aria-hidden="true">↗</span>
-            </a>
-            <p className="ecosystem-note"><span aria-hidden="true">●</span> Launching in India · Built around real student life.</p>
+        <section
+          id="hero"
+          className="redesign-section redesign-hero"
+          aria-labelledby="hero-title"
+        >
+          <div className="redesign-section__inner">
+            <h1 id="hero-title" aria-label="Bridging the gap between Brands and Gen Z.">
+              <span className="hero-bridge">
+                <span>Bridging</span> <span>the gap</span> <span>between</span>
+              </span>
+              <span className="hero-audience">
+                <span>Brands</span> <span>and</span> <span>Gen Z.</span>
+              </span>
+            </h1>
           </div>
-          <div className="ecosystem-hero__visual" aria-label="Preview of the Kouponly student app">
-            <span className="hero-orbit hero-orbit--one" aria-hidden="true" />
-            <span className="hero-orbit hero-orbit--two" aria-hidden="true" />
-            <img className="hero-phone-image" src="/deck-assets/supplied/hero-phone.png" alt="Kouponly home screen showing deals, experiences and growth opportunities" />
-          </div>
-          <div className="ecosystem-proof-strip" aria-label="Student opportunity in India">
-            <div><strong>109.8M</strong><span>students across classes 9–12 and higher education</span></div>
-            <div><strong>46%</strong><span>of consumer spending influenced by Gen Z</span></div>
-            <div><strong>10.2%</strong><span>youth unemployment rate among 15–29 year olds</span></div>
-            <small>Deck sources: UDISE+ 2024–25 · AISHE 2023–24 · PLFS 2023–24 · BCG</small>
-          </div>
-        </EcosystemSection>
+        </section>
 
-        <EcosystemSection number={2} label="The student app" className="ecosystem-map">
-          <div className="ecosystem-heading">
-            <p className="eyebrow">Four reasons to open it</p>
-            <h2>A better student day starts here.</h2>
-            <p className="ecosystem-copy">One verified place to save money, find experiences, turn skills into income, and get closer to what comes next.</p>
-          </div>
-          <div className="ecosystem-map__body">
-            <div className="ecosystem-app-preview">
-              <img src="/deck-assets/supplied/journey-flow.webp" alt="Kouponly mobile screens for profiles, discovery, and creator campaigns" />
-              <p>One app. Four ways to make student life work harder for you.</p>
-            </div>
-            <div className="ecosystem-points">
-              <article><span>01</span><h3>Save</h3><p>Exclusive student deals, everyday savings, and more money for the things you love.</p></article>
-              <article><span>02</span><h3>Discover</h3><p>Find events, places, experiences, and brands worth getting out for.</p></article>
-              <article><span>03</span><h3>Earn</h3><p>Turn your skills and creativity into paid gigs, freelance work, and campaigns.</p></article>
-              <article><span>04</span><h3>Grow</h3><p>Find internships, jobs, resources, and the next opportunity to move forward.</p></article>
+        <section
+          id="what-is-it"
+          className="redesign-section redesign-overview"
+          aria-labelledby="what-title"
+        >
+          <div className="redesign-section__inner">
+            <div className="redesign-section__label">01</div>
+            <div className="redesign-overview__content">
+              <h2 id="what-title">What is Kouponly?</h2>
+              <p>
+                Kouponly is a platform that connects students and businesses in India by
+                providing meaningful value to both parties.
+              </p>
             </div>
           </div>
-        </EcosystemSection>
+        </section>
 
-        <EcosystemSection number={3} label="How Kouponly works" tone="ink" className="ecosystem-flow">
-          <div className="ecosystem-heading ecosystem-heading--light">
-            <p className="eyebrow">Simple by design</p>
-            <h2>Search less. Do more.</h2>
-            <p className="ecosystem-copy">Kouponly connects the right student to the right deal, experience, campaign, or opportunity.</p>
+        <section
+          id="who-is-it-for"
+          className="redesign-section redesign-audience"
+          aria-labelledby="who-title"
+        >
+          <div className="redesign-section__inner">
+            <div className="redesign-section__label">02</div>
+            <div className="redesign-audience__content">
+              <p className="redesign-audience__eyebrow">For students and businesses</p>
+              <h2 id="who-title">Who is it for?</h2>
+              <p className="redesign-audience__intro">
+                Different goals. One stronger ecosystem.
+              </p>
+              <div className="redesign-audience-panels">
+                <article className="redesign-audience-panel">
+                  <header>
+                    <span className="redesign-audience-panel__mark" aria-hidden="true">
+                      01
+                    </span>
+                    <div>
+                      <h3>Students</h3>
+                      <p>More opportunities. A richer student life.</p>
+                    </div>
+                  </header>
+                  <ul>
+                    <li>
+                      <span>Save</span>
+                      <p>Get access to meaningful discounts.</p>
+                    </li>
+                    <li>
+                      <span>Earn</span>
+                      <p>Take part in active campaigns and activations.</p>
+                    </li>
+                    <li>
+                      <span>Discover</span>
+                      <p>Find what’s near you, from concerts and workshops to classes.</p>
+                    </li>
+                    <li>
+                      <span>Grow</span>
+                      <p>Access real opportunities and internships in your field.</p>
+                    </li>
+                  </ul>
+                </article>
+                <article className="redesign-audience-panel">
+                  <header>
+                    <span className="redesign-audience-panel__mark" aria-hidden="true">
+                      02
+                    </span>
+                    <div>
+                      <h3>Vendors</h3>
+                      <p>Connect with the next generation.</p>
+                    </div>
+                  </header>
+                  <ul>
+                    <li>
+                      <span>Access</span>
+                      <p>
+                        Reach a community of verified students directly through Kouponly.
+                      </p>
+                    </li>
+                    <li>
+                      <span>Acquire</span>
+                      <p>Acquire new customers through relevant student campaigns.</p>
+                    </li>
+                    <li>
+                      <span>Engage</span>
+                      <p>Build lasting relationships with verified students.</p>
+                    </li>
+                    <li>
+                      <span>Measure</span>
+                      <p>Measure the ROI of campaigns that reach students.</p>
+                    </li>
+                  </ul>
+                </article>
+              </div>
+            </div>
           </div>
-          <div className="flow-grid">
-            <article><span>01</span><h3>Verify once</h3><p>Join a trusted student network with a quick eligibility check.</p></article>
-            <article><span>02</span><h3>Pick your next step</h3><p>Save, go out, learn, earn, or grow—your day sets the agenda.</p></article>
-            <article><span>03</span><h3>Make it happen</h3><p>Unlock a deal, book an experience, apply for a role, or pick a brief.</p></article>
-          </div>
-        </EcosystemSection>
+        </section>
 
-        <EcosystemSection number={4} label="For students" className="ecosystem-student">
-          <div className="ecosystem-heading">
-            <p className="eyebrow">Your advantage, in one app</p>
-            <h2>Save today. Build what’s next.</h2>
-            <p className="ecosystem-copy">The Kouponly student app brings everyday value and future opportunity into the same habit.</p>
+        <section
+          id="why"
+          className="redesign-section redesign-why-section"
+          aria-labelledby="why-title"
+        >
+          <div className="redesign-section__inner">
+            <div className="redesign-section__label">03</div>
+            <div className="redesign-why-content">
+              <h2 id="why-title">Why?</h2>
+              <p>
+                <span>
+                  Students are the future of the country: the next decision-makers, CEOs,
+                  founders, and business leaders.
+                </span>
+                <span className="redesign-why__support">
+                  We’re building Kouponly to support them when they need it most, during
+                  student life, at the very beginning of their journey.
+                </span>
+              </p>
+            </div>
           </div>
-          <div className="student-showcase">
-            <img src="/deck-assets/supplied/welcome-transparent.webp" alt="Kouponly growth screen with internships, freelance and job opportunities" />
-            <div className="student-showcase__quote"><span>“</span><p>Go from saving on tonight to building what’s next.</p><ul><li>Deals and offers that respect your budget.</li><li>Experiences worth leaving home for.</li><li>Paid briefs, internships, and work to grow into.</li></ul></div>
-          </div>
-        </EcosystemSection>
-
-        <EcosystemSection number={5} label="For brands and partners" tone="lime" className="ecosystem-partners">
-          <div className="ecosystem-heading">
-            <p className="eyebrow">The partner side</p>
-            <h2>Put your brand in the flow of student life.</h2>
-            <p className="ecosystem-copy">Kouponly gives partners one place to reach verified students with relevant offers, experiences, and opportunities.</p>
-          </div>
-          <div className="partner-grid">
-            <article><span>Student app</span><h3>Show up where students already are.</h3><p>Put offers, experiences, and opportunities in one trusted place.</p></article>
-            <article><span>Vendor portal</span><h3>Turn attention into action.</h3><p>Manage offers, view performance, and participate in campaigns built for real student demand.</p></article>
-            <article><span>K.A.I.</span><h3>Make every recommendation count.</h3><p>Student verification and personalized recommendations help the right opportunity reach the right person.</p></article>
-          </div>
-        </EcosystemSection>
-
-        <EcosystemSection number={6} label="Come build the ecosystem" tone="ink" className="ecosystem-cta">
-          <div className="ecosystem-cta__content">
-            <p className="eyebrow">Coming soon</p>
-            <h2>Be first in line.</h2>
-            <p>Kouponly is building the place students check before they go out, take the next step, or make a move.</p>
-            <a className="ecosystem-button ecosystem-button--light" href="/waitlist">Join the waitlist <span aria-hidden="true">↗</span></a>
-          </div>
-          <div className="ecosystem-cta__mark" aria-hidden="true">K<span>O</span></div>
-        </EcosystemSection>
+        </section>
       </main>
 
-      <footer className="student-footer">
+      <footer className="redesign-footer">
         <Brand dark />
-        <p>The student ecosystem for saving, earning, learning, and growing.</p>
-        <div><a href="/privacy">Privacy</a><a href="mailto:info@kouponly.in">Contact</a><a href="https://www.instagram.com/kouponly/" target="_blank" rel="noreferrer">Instagram ↗</a></div>
+        <a className="redesign-footer__cta" href="/founders">
+          Meet the founders
+        </a>
+      </footer>
+    </div>
+  )
+}
+
+function FoundersPage() {
+  return (
+    <div className="redesign-home">
+      <a className="skip-link" href="#founders-content">
+        Skip to founders
+      </a>
+      <header className="redesign-header">
+        <a className="redesign-header__logo" href="/" aria-label="Kouponly home">
+          <Brand dark />
+        </a>
+        <a className="redesign-header__cta" href="/waitlist">
+          Join the waitlist
+        </a>
+      </header>
+
+      <main id="founders-content">
+        <section
+          id="founders"
+          className="redesign-section redesign-founders"
+          aria-labelledby="founders-title"
+        >
+          <div className="redesign-founders__inner">
+            <p className="redesign-section__label">Meet the founders</p>
+            <h2 id="founders-title">The people behind Kouponly.</h2>
+            <div className="redesign-founders__grid">
+              {founders.map((founder) => (
+                <article key={founder.id} className="redesign-founder-card">
+                  <a
+                    className="redesign-founder-card__image"
+                    href={founder.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`View ${founder.fullName} on LinkedIn`}
+                  >
+                    <img
+                      src={`/deck-assets/supplied/${founder.id}.webp`}
+                      alt={founder.name}
+                    />
+                  </a>
+                  <div className="redesign-founder-card__body">
+                    <p>{founder.role}</p>
+                    <h3>{founder.fullName}</h3>
+                    <span>{founder.focus}</span>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className="redesign-footer">
+        <a href="/" aria-label="Kouponly home">
+          <Brand dark />
+        </a>
+        <a className="redesign-footer__cta" href="/waitlist">
+          Join the waitlist
+        </a>
       </footer>
     </div>
   )
@@ -1470,6 +1606,24 @@ function useSectionNavigation() {
 }
 
 export default function App() {
+  if (
+    window.location.pathname === '/investors' ||
+    window.location.pathname === '/investors/'
+  ) {
+    return <InvestorsPage />
+  }
+
+  if (window.location.pathname === '/brands' || window.location.pathname === '/brands/') {
+    return <BrandsPage />
+  }
+
+  if (
+    window.location.pathname === '/founders' ||
+    window.location.pathname === '/founders/'
+  ) {
+    return <FoundersPage />
+  }
+
   if (window.location.pathname === '/admin' || window.location.pathname === '/admin/') {
     return <AdminPage />
   }

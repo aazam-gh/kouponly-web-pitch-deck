@@ -2,63 +2,46 @@ import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
 
 test.beforeEach(async ({ page }) => {
-  await page.goto('/#slide-1')
+  await page.goto('/')
 })
 
-test('renders every section without horizontal page overflow', async ({ page }) => {
-  await expect(page.locator('.investor-section')).toHaveCount(10)
-
+test('renders the student homepage without horizontal overflow', async ({ page }) => {
+  await expect(page.locator('.redesign-home .redesign-section')).toHaveCount(4)
+  await expect(
+    page.getByRole('heading', { name: 'Bridging the gap between Brands and Gen Z.' }),
+  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'What is Kouponly?' })).toBeVisible()
+  await expect(
+    page.getByText(
+      'Kouponly is a platform that connects students and businesses in India by providing meaningful value to both parties.',
+    ),
+  ).toBeVisible()
+  await expect(
+    page.getByText(
+      'Students are the future of the country: the next decision-makers, CEOs, founders, and business leaders.',
+    ),
+  ).toBeVisible()
+  await expect(
+    page.getByText(
+      'We’re building Kouponly to support them when they need it most, during student life, at the very beginning of their journey.',
+    ),
+  ).toBeVisible()
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   )
   expect(overflow).toBe(0)
 })
 
-test('keeps Neil’s founder profile readable at every viewport', async ({ page }) => {
-  await page.goto('/#slide-6')
-
-  const profile = page.locator('#slide-6')
-  const content = profile.locator('.section-content')
-  const identity = profile.locator('.founder-profile__identity')
-  const achievements = profile.locator('.achievement-list')
-
-  await expect(identity.getByRole('heading')).toBeVisible()
-  await expect(achievements).toBeVisible()
-
-  const layout = await content.evaluate(
-    (element) => getComputedStyle(element).gridTemplateColumns,
+test('keeps the only landing-page actions visible', async ({ page }) => {
+  await expect(page.getByRole('link', { name: 'Join the waitlist' })).toHaveAttribute(
+    'href',
+    '/waitlist',
   )
-  const width = await page.evaluate(() => window.innerWidth)
-
-  if (width <= 840) {
-    expect(layout.split(' ').length).toBe(1)
-  } else {
-    expect(layout.split(' ').length).toBe(2)
-  }
-})
-
-test('keeps hash navigation and contact links functional', async ({ page }) => {
-  const menuToggle = page.getByRole('button', { name: 'Open navigation' })
-  if (await menuToggle.isVisible()) {
-    await menuToggle.click()
-  }
-
-  await page.getByRole('link', { name: 'Experience', exact: true }).click()
-  await expect(page).toHaveURL(/#slide-3$/)
-  await expect(page.locator('#slide-3')).toBeInViewport()
-
-  if (await menuToggle.isVisible()) {
-    await menuToggle.click()
-  }
-
-  await page
-    .getByRole('navigation', { name: 'Investor overview' })
-    .getByRole('link', { name: 'Connect', exact: true })
-    .click()
-  await expect(page).toHaveURL(/#slide-10$/)
-  await expect(
-    page.getByRole('link', { name: 'neil.j.pillard@gmail.com' }),
-  ).toHaveAttribute('href', 'mailto:neil.j.pillard@gmail.com')
+  await expect(page.getByRole('link', { name: 'Meet the founders' })).toHaveAttribute(
+    'href',
+    '/founders',
+  )
+  await expect(page.locator('img')).toHaveCount(0)
 })
 
 test('has no automatically detectable accessibility violations', async ({ page }) => {
@@ -67,25 +50,26 @@ test('has no automatically detectable accessibility violations', async ({ page }
   expect(results.violations).toEqual([])
 })
 
-test('respects reduced motion', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.reload()
-
-  const animationDuration = await page
-    .locator('.section-header')
-    .first()
-    .evaluate((element) => getComputedStyle(element).animationDuration)
-
-  expect(['0s', '0.00001s', '1e-05s']).toContain(animationDuration)
-})
-
-test('renders the dedicated waitlist page and required form fields', async ({ page }) => {
-  await page.goto('/waitlist')
-
+test('keeps brand, investor, waitlist, and privacy routes available', async ({
+  page,
+}) => {
+  await page.goto('/brands')
   await expect(
-    page.getByRole('heading', { name: 'Your next student essential.' }),
+    page.getByRole('heading', { name: /Reach verified students/ }),
   ).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Save your spot.' })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Partner with Kouponly/ })).toHaveAttribute(
+    'href',
+    'mailto:info@kouponly.in',
+  )
+  await page.goto('/investors')
+  await expect(
+    page.getByRole('heading', { name: 'The Student Ecosystem.' }),
+  ).toBeVisible()
+  await expect(page.locator('#site-navigation')).toHaveCount(1)
+  await page.goto('/waitlist')
+  await expect(
+    page.getByRole('heading', { name: 'Get early access to Kouponly.' }),
+  ).toBeVisible()
   await expect(page.getByRole('textbox', { name: 'Your name' })).toHaveAttribute(
     'required',
     '',
@@ -98,19 +82,19 @@ test('renders the dedicated waitlist page and required form fields', async ({ pa
     'required',
     '',
   )
-  await expect(page.getByRole('combobox', { name: 'Country code' })).toBeVisible()
-  await page.getByRole('combobox', { name: 'Country code' }).selectOption('QA')
-  await expect(page.getByRole('combobox', { name: 'Country code' })).toHaveValue('QA')
-  await expect(
-    page.getByRole('link', { name: 'privacy policy' }).first(),
-  ).toHaveAttribute('href', '/privacy')
-})
-
-test('renders the privacy policy at its public route', async ({ page }) => {
+  await expect(page.getByRole('textbox', { name: /Instagram handle/i })).toHaveCount(1)
   await page.goto('/privacy')
-
   await expect(
     page.getByRole('heading', { name: 'Your information, plainly explained.' }),
   ).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'What we collect' })).toBeVisible()
+  await expect(
+    page.getByText(/we collect your name, email address, mobile\s+number/i),
+  ).toBeVisible()
+  await page.goto('/founders')
+  await expect(
+    page.getByRole('heading', { name: 'The people behind Kouponly.' }),
+  ).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Neil Jose Pillard' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Aazam Thakur' })).toBeVisible()
+  await expect(page.locator('.redesign-founders img')).toHaveCount(2)
 })

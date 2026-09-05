@@ -1,24 +1,19 @@
 :root {
   color: #fff;
-  background: #1d0306;
-  font-family:
-    'Geist Variable',
-    -apple-system,
-    BlinkMacSystemFont,
-    'Helvetica Neue',
-    sans-serif;
+  background: #000000;
+  font-family: 'Inter Variable', sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
-  --font-sans:
-    'Geist Variable', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-  --font-mono: 'DM Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --wine: #650b13;
-  --wine-bright: #7a111c;
-  --ink: #1d0306;
-  --lime: #bdff52;
-  --lime-deep: #4b7d20;
-  --paper: #f5f5f7;
-  --rose: #d9b7b9;
+  --font-sans: 'Inter Variable', sans-serif;
+  --font-display: 'Archivo Variable', sans-serif;
+  --font-mono: 'Space Grotesk', sans-serif;
+  --wine: #000;
+  --wine-bright: #000;
+  --ink: #000;
+  --lime: #c1ff72;
+  --lime-deep: #c1ff72;
+  --paper: #f4f4ef;
+  --rose: #8f8f86;
   --line-light: rgba(255, 255, 255, 0.16);
   --line-dark: rgba(29, 3, 6, 0.18);
   --page: min(100% - 64px, 1280px);
@@ -32,7 +27,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 20px);
   background: var(--ink);
@@ -346,7 +341,7 @@ h3 {
 .kicker,
 .data-note,
 .hero-proof {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: clamp(0.72rem, 1vw, 0.84rem);
   font-weight: 500;
   letter-spacing: 0.075em;
@@ -418,7 +413,7 @@ h3 {
   color: #000;
   background: var(--lime);
   border-radius: 999px;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -549,7 +544,7 @@ h3 {
   color: rgba(29, 3, 6, 0.72);
   background: var(--lime);
   border-radius: 28px;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   letter-spacing: 0.08em;
   transform: rotate(6deg);
@@ -609,7 +604,7 @@ h3 {
 }
 
 .problem-list span {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   opacity: 0.55;
 }
@@ -826,7 +821,7 @@ h3 {
   color: var(--ink);
   background: var(--lime);
   border-radius: 50%;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.7rem;
 }
 
@@ -865,7 +860,7 @@ h3 {
   padding: 7px 10px;
   border: 1px solid var(--line-dark);
   border-radius: 999px;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -923,7 +918,7 @@ h3 {
   color: var(--ink);
   background: var(--lime);
   border-radius: 50%;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 600;
 }
@@ -1125,7 +1120,7 @@ h3 {
 
 .allocation-row strong {
   color: var(--lime);
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
 }
 
 .allocation-track {
@@ -1200,7 +1195,7 @@ h3 {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.76rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1361,7 +1356,7 @@ h3 {
 .vertical-chart b,
 .horizontal-chart span,
 .horizontal-chart b {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
@@ -1490,7 +1485,7 @@ h3 {
 
 .contact-section__email {
   margin-top: 22px;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: clamp(0.82rem, 1.2vw, 1rem);
 }
 
@@ -1510,7 +1505,7 @@ h3 {
   padding: 40px max(28px, calc((100% - 1320px) / 2));
   color: rgba(255, 255, 255, 0.62);
   background: #120103;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
 }
 
@@ -1800,7 +1795,7 @@ h3 {
 
 .waitlist-header__back {
   color: rgba(255, 255, 255, 0.72);
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
   text-decoration: none;
@@ -1862,13 +1857,13 @@ h3 {
   color: #fff;
   background: var(--ink);
   border-radius: 999px;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: clamp(1.12rem, 2vw, 1.45rem);
   font-variant-numeric: tabular-nums;
 }
 
 .waitlist-count span {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   font-weight: 500;
   letter-spacing: 0.035em;
@@ -1908,7 +1903,7 @@ h3 {
   justify-content: space-between;
   padding-bottom: 18px;
   border-bottom: 1px solid var(--line-dark);
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -1935,7 +1930,7 @@ h3 {
 .waitlist-form > label {
   display: grid;
   gap: 8px;
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.04em;
@@ -1993,7 +1988,7 @@ h3 {
 .waitlist-form__notice,
 .waitlist-form__instagram,
 .waitlist-form__message {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.67rem;
   letter-spacing: 0.025em;
   line-height: 1.5;
@@ -2027,7 +2022,7 @@ h3 {
 
 .waitlist-form__verification-status,
 .waitlist-form__verification-retry {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.67rem;
   letter-spacing: 0.025em;
   line-height: 1.5;
@@ -2118,7 +2113,7 @@ h3 {
   gap: 20px;
   border-top: 1px solid var(--line-light);
   color: rgba(255, 255, 255, 0.56);
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-sans);
   font-size: 0.68rem;
   letter-spacing: 0.045em;
   text-transform: uppercase;

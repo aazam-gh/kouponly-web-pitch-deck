@@ -65,11 +65,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (
     typeof payload.name !== 'string' ||
     typeof payload.email !== 'string' ||
-    typeof payload.phone !== 'string' ||
-    typeof payload.instagramHandle !== 'string'
+    typeof payload.phone !== 'string'
   ) {
     return response(
-      { message: 'Enter your name, email, mobile number, and Instagram handle.' },
+      { message: 'Enter your name, email, and mobile number.' },
       400,
     )
   }
@@ -78,7 +77,7 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
     name: payload.name,
     email: payload.email,
     phone: payload.phone,
-    instagramHandle: payload.instagramHandle,
+    instagramHandle: typeof payload.instagramHandle === 'string' ? payload.instagramHandle : '',
   })
 
   if (!validated.ok) return response({ message: validated.message }, 400)

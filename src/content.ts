@@ -21,11 +21,11 @@ export type Founder = {
 }
 
 export const navigation: NavigationItem[] = [
-  { label: 'The ecosystem', target: 'slide-2' },
+  { label: 'Benefits', target: 'slide-2' },
   { label: 'How it works', target: 'slide-3' },
   { label: 'For students', target: 'slide-4' },
-  { label: 'For partners', target: 'slide-5' },
-  { label: 'Waitlist', href: '/waitlist' },
+  { label: 'For brands', href: '/brands' },
+  { label: 'Join the waitlist', href: '/waitlist' },
 ]
 
 export const problemStatements = [
