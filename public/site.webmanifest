@@ -1,11 +1,11 @@
 {
-  "name": "Kouponly Investor Overview",
+  "name": "Kouponly",
   "short_name": "Kouponly",
   "description": "Kouponly connects verified students with relevant local offers and brands.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1d0306",
-  "theme_color": "#650b13",
+  "background_color": "#f4f4ef",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "/favicon.svg",

@@ -33,10 +33,12 @@ test('renders the student homepage without horizontal overflow', async ({ page }
 })
 
 test('keeps the only landing-page actions visible', async ({ page }) => {
-  await expect(page.getByRole('link', { name: 'Join the waitlist' })).toHaveAttribute(
-    'href',
-    '/waitlist',
-  )
+  await expect(
+    page.locator('.redesign-header').getByRole('link', { name: 'Join the waitlist' }),
+  ).toHaveAttribute('href', '/waitlist')
+  await expect(
+    page.locator('#why').getByRole('link', { name: 'Join the waitlist' }),
+  ).toHaveAttribute('href', '/waitlist')
   await expect(page.getByRole('link', { name: 'Meet the founders' })).toHaveAttribute(
     'href',
     '/founders',

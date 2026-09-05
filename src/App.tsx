@@ -1073,7 +1073,170 @@ function InvestorsPage() {
   )
 }
 
+const textAccentAnimation = {
+  v: '5.7.4',
+  fr: 60,
+  ip: 0,
+  op: 54,
+  w: 120,
+  h: 12,
+  nm: 'Kouponly text accent',
+  ddd: 0,
+  assets: [],
+  layers: [
+    {
+      ddd: 0,
+      ind: 1,
+      ty: 4,
+      nm: 'lime line',
+      sr: 1,
+      ks: {
+        o: { a: 1, k: [{ t: 0, s: [0] }, { t: 10, s: [100] }] },
+        r: { a: 0, k: 0 },
+        p: { a: 0, k: [60, 6, 0] },
+        a: { a: 0, k: [60, 6, 0] },
+        s: { a: 1, k: [{ t: 0, s: [0, 100, 100] }, { t: 32, s: [100, 100, 100] }] },
+      },
+      ao: 0,
+      shapes: [
+        {
+          ty: 'gr',
+          it: [
+            {
+              ty: 'rc',
+              d: 1,
+              p: { a: 0, k: [0, 0] },
+              s: { a: 0, k: [108, 4] },
+              r: { a: 0, k: 2 },
+              nm: 'lime stroke',
+            },
+            {
+              ty: 'fl',
+              c: { a: 0, k: [0.757, 1, 0.447, 1] },
+              o: { a: 0, k: 100 },
+              r: 1,
+              nm: 'lime fill',
+            },
+            {
+              ty: 'tr',
+              p: { a: 0, k: [0, 0] },
+              a: { a: 0, k: [0, 0] },
+              s: { a: 0, k: [100, 100] },
+              r: { a: 0, k: 0 },
+              o: { a: 0, k: 100 },
+              sk: { a: 0, k: 0 },
+              sa: { a: 0, k: 0 },
+              nm: 'transform',
+            },
+          ],
+          nm: 'lime line',
+          bm: 0,
+          hd: false,
+        },
+      ],
+      ip: 0,
+      op: 54,
+      st: 0,
+      bm: 0,
+    },
+  ],
+}
+
+type AnimatedTextProps = {
+  as?: 'h1' | 'h2' | 'h3' | 'p' | 'span' | 'div'
+  className?: string
+  id?: string
+  ariaLabel?: string
+  children: ReactNode
+}
+
+type LottieSvgComponent = (props: {
+  as?: 'span'
+  src: object
+  className?: string
+  autoplay?: boolean
+  loop?: boolean
+  'aria-hidden'?: boolean | 'true' | 'false'
+}) => ReactNode
+
+function AnimatedText({
+  as: Element = 'span',
+  className = '',
+  id,
+  ariaLabel,
+  children,
+}: AnimatedTextProps) {
+  const [LottieSvg, setLottieSvg] = useState<LottieSvgComponent | null>(null)
+
+  useEffect(() => {
+    const runtimeProcess = (globalThis as {
+      process?: { env?: { NODE_ENV?: string } }
+    }).process
+    if (runtimeProcess?.env?.NODE_ENV === 'test') return
+
+    let active = true
+    void import('lottie-react').then(({ LottieSvg: Component }) => {
+      if (active) setLottieSvg(() => Component)
+    })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  return (
+    <Element
+      id={id}
+      aria-label={ariaLabel}
+      className={`redesign-lottie-text ${className}`}
+    >
+      <span className="redesign-lottie-text__content">{children}</span>
+      {LottieSvg ? (
+        <LottieSvg
+          as="span"
+          className="redesign-lottie-text__accent"
+          src={textAccentAnimation}
+          autoplay
+          loop={false}
+          aria-hidden="true"
+        />
+      ) : null}
+    </Element>
+  )
+}
+
+function useLandingScrollEffects() {
+  useEffect(() => {
+    const targets = Array.from(
+      document.querySelectorAll<HTMLElement>('.redesign-scroll-reveal'),
+    )
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      targets.forEach((target) => target.classList.add('is-visible'))
+      return
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          entry.target.classList.add('is-visible')
+          observer.unobserve(entry.target)
+        })
+      },
+      { rootMargin: '0px 0px -12% 0px', threshold: 0.12 },
+    )
+
+    targets.forEach((target) => observer.observe(target))
+
+    return () => observer.disconnect()
+  }, [])
+}
+
 function StudentHome() {
+  useLandingScrollEffects()
+
   return (
     <div className="redesign-home">
       <a className="skip-link" href="#main-content">
@@ -1084,7 +1247,7 @@ function StudentHome() {
           <Brand dark />
         </a>
         <a className="redesign-header__cta" href="/waitlist">
-          Join the waitlist
+          <AnimatedText as="span">Join the waitlist</AnimatedText>
         </a>
       </header>
 
@@ -1094,15 +1257,20 @@ function StudentHome() {
           className="redesign-section redesign-hero"
           aria-labelledby="hero-title"
         >
-          <div className="redesign-section__inner">
-            <h1 id="hero-title" aria-label="Bridging the gap between Brands and Gen Z.">
+          <div className="redesign-section__inner redesign-scroll-reveal redesign-scroll-reveal--hero">
+            <AnimatedText
+              as="h1"
+              id="hero-title"
+              className="redesign-hero__title"
+              ariaLabel="Bridging the gap between Brands and Gen Z."
+            >
               <span className="hero-bridge">
                 <span>Bridging</span> <span>the gap</span> <span>between</span>
               </span>
               <span className="hero-audience">
                 <span>Brands</span> <span>and</span> <span>Gen Z.</span>
               </span>
-            </h1>
+            </AnimatedText>
           </div>
         </section>
 
@@ -1112,13 +1280,13 @@ function StudentHome() {
           aria-labelledby="what-title"
         >
           <div className="redesign-section__inner">
-            <div className="redesign-section__label">01</div>
-            <div className="redesign-overview__content">
-              <h2 id="what-title">What is Kouponly?</h2>
-              <p>
+            <AnimatedText as="div" className="redesign-section__label">01</AnimatedText>
+            <div className="redesign-overview__content redesign-scroll-reveal">
+              <AnimatedText as="h2" id="what-title">What is Kouponly?</AnimatedText>
+              <AnimatedText as="p">
                 Kouponly is a platform that connects students and businesses in India by
                 providing meaningful value to both parties.
-              </p>
+              </AnimatedText>
             </div>
           </div>
         </section>
@@ -1129,71 +1297,59 @@ function StudentHome() {
           aria-labelledby="who-title"
         >
           <div className="redesign-section__inner">
-            <div className="redesign-section__label">02</div>
-            <div className="redesign-audience__content">
-              <p className="redesign-audience__eyebrow">For students and businesses</p>
-              <h2 id="who-title">Who is it for?</h2>
-              <p className="redesign-audience__intro">
-                Different goals. One stronger ecosystem.
-              </p>
+            <AnimatedText as="div" className="redesign-section__label">02</AnimatedText>
+            <div className="redesign-audience__content redesign-scroll-reveal">
+              <AnimatedText as="h2" id="who-title">Who is it for?</AnimatedText>
               <div className="redesign-audience-panels">
-                <article className="redesign-audience-panel">
+                <article className="redesign-audience-panel redesign-scroll-reveal">
                   <header>
-                    <span className="redesign-audience-panel__mark" aria-hidden="true">
-                      01
-                    </span>
                     <div>
-                      <h3>Students</h3>
-                      <p>More opportunities. A richer student life.</p>
+                      <AnimatedText as="h3">Students</AnimatedText>
                     </div>
                   </header>
                   <ul>
                     <li>
-                      <span>Save</span>
-                      <p>Get access to meaningful discounts.</p>
+                      <AnimatedText as="span">Save</AnimatedText>
+                      <AnimatedText as="p">Get access to meaningful discounts.</AnimatedText>
                     </li>
                     <li>
-                      <span>Earn</span>
-                      <p>Take part in active campaigns and activations.</p>
+                      <AnimatedText as="span">Earn</AnimatedText>
+                      <AnimatedText as="p">Take part in active campaigns and activations.</AnimatedText>
                     </li>
                     <li>
-                      <span>Discover</span>
-                      <p>Find what’s near you, from concerts and workshops to classes.</p>
+                      <AnimatedText as="span">Discover</AnimatedText>
+                      <AnimatedText as="p">Find what’s near you, from concerts and workshops to classes.</AnimatedText>
                     </li>
                     <li>
-                      <span>Grow</span>
-                      <p>Access real opportunities and internships in your field.</p>
+                      <AnimatedText as="span">Grow</AnimatedText>
+                      <AnimatedText as="p">Access real opportunities and internships in your field.</AnimatedText>
                     </li>
                   </ul>
                 </article>
-                <article className="redesign-audience-panel">
+                <article className="redesign-audience-panel redesign-scroll-reveal">
                   <header>
-                    <span className="redesign-audience-panel__mark" aria-hidden="true">
-                      02
-                    </span>
                     <div>
-                      <h3>Vendors</h3>
-                      <p>Connect with the next generation.</p>
+                      <AnimatedText as="h3">Vendors</AnimatedText>
                     </div>
                   </header>
                   <ul>
                     <li>
-                      <span>Access</span>
-                      <p>
+                      <AnimatedText as="span">Access</AnimatedText>
+                      <AnimatedText as="p">
                         Reach a community of verified students directly through Kouponly.
-                      </p>
+                      </AnimatedText>
                     </li>
                     <li>
-                      <span>Acquire</span>
-                      <p>Acquire new customers through relevant student campaigns.</p>
+                      <AnimatedText as="span">Acquire</AnimatedText>
+                      <AnimatedText as="p">Acquire new customers through relevant student campaigns.</AnimatedText>
                     </li>
                     <li>
-                      <span>Engage</span>
-                      <p>Build lasting relationships with verified students.</p>
+                      <AnimatedText as="span">Engage</AnimatedText>
+                      <AnimatedText as="p">Build lasting relationships with verified students.</AnimatedText>
                     </li>
                     <li>
-                      <span>Measure</span>
-                      <p>Measure the ROI of campaigns that reach students.</p>
+                      <AnimatedText as="span">Measure</AnimatedText>
+                      <AnimatedText as="p">Measure the ROI of campaigns that reach students.</AnimatedText>
                     </li>
                   </ul>
                 </article>
@@ -1208,10 +1364,10 @@ function StudentHome() {
           aria-labelledby="why-title"
         >
           <div className="redesign-section__inner">
-            <div className="redesign-section__label">03</div>
-            <div className="redesign-why-content">
-              <h2 id="why-title">Why?</h2>
-              <p>
+            <AnimatedText as="div" className="redesign-section__label">03</AnimatedText>
+            <div className="redesign-why-content redesign-scroll-reveal">
+              <AnimatedText as="h2" id="why-title">Why?</AnimatedText>
+              <AnimatedText as="p">
                 <span>
                   Students are the future of the country: the next decision-makers, CEOs,
                   founders, and business leaders.
@@ -1220,7 +1376,10 @@ function StudentHome() {
                   We’re building Kouponly to support them when they need it most, during
                   student life, at the very beginning of their journey.
                 </span>
-              </p>
+              </AnimatedText>
+              <a className="redesign-why__cta redesign-footer__cta" href="/waitlist">
+                <AnimatedText as="span">Join the waitlist</AnimatedText>
+              </a>
             </div>
           </div>
         </section>
@@ -1229,7 +1388,7 @@ function StudentHome() {
       <footer className="redesign-footer">
         <Brand dark />
         <a className="redesign-footer__cta" href="/founders">
-          Meet the founders
+          <AnimatedText as="span">Meet the founders</AnimatedText>
         </a>
       </footer>
     </div>
@@ -1279,6 +1438,11 @@ function FoundersPage() {
                     <p>{founder.role}</p>
                     <h3>{founder.fullName}</h3>
                     <span>{founder.focus}</span>
+                    <ul className="redesign-founder-card__achievements">
+                      {founder.achievements.map((achievement) => (
+                        <li key={achievement}>{achievement}</li>
+                      ))}
+                    </ul>
                   </div>
                 </article>
               ))}

@@ -48,10 +48,9 @@ describe('Kouponly student ecosystem home', () => {
   it('keeps the requested calls to action accessible', () => {
     render(<App />)
 
-    expect(screen.getByRole('link', { name: 'Join the waitlist' })).toHaveAttribute(
-      'href',
-      '/waitlist',
-    )
+    const waitlistLinks = screen.getAllByRole('link', { name: 'Join the waitlist' })
+    expect(waitlistLinks).toHaveLength(2)
+    waitlistLinks.forEach((link) => expect(link).toHaveAttribute('href', '/waitlist'))
     expect(screen.getByRole('link', { name: 'Meet the founders' })).toHaveAttribute(
       'href',
       '/founders',
