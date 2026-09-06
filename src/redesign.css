@@ -2780,15 +2780,14 @@ h2 {
 }
 
 .redesign-hero {
-  min-height: clamp(420px, 56svh, 600px);
-  background: var(--lime);
+  background: #fff;
   border-top: 0;
   overflow: hidden;
 }
 
 .redesign-hero .redesign-section__inner {
   display: block;
-  padding: clamp(24px, 3.5vh, 42px) 0 12px;
+  padding: clamp(24px, 3.5vh, 42px) 0 0;
 }
 
 .redesign-kicker {
@@ -2854,15 +2853,15 @@ h2 {
 
 .redesign-overview,
 .redesign-audience {
-  background: #fff;
+  background: var(--lime);
 }
 
 .redesign-overview .redesign-section__inner {
-  padding: 59px 0 72px;
+  padding: 16px 0 59px;
 }
 
 .redesign-audience .redesign-section__inner {
-  padding: 59px 0 72px;
+  padding: 18px 0 59px;
 }
 
 .redesign-overview__content h2,
@@ -2887,7 +2886,7 @@ h2 {
 }
 
 .redesign-audience {
-  background: var(--lime);
+  background: #fff;
 }
 
 .redesign-audience__content {
@@ -3000,11 +2999,11 @@ h2 {
 }
 
 .redesign-why-section {
-  background: #fff;
+  background: var(--lime);
 }
 
 .redesign-why-section .redesign-section__inner {
-  padding: 59px 0 72px;
+  padding: 16px 0 59px;
 }
 
 .redesign-why-content h2 {
@@ -3027,6 +3026,15 @@ h2 {
   margin-top: 28px;
 }
 
+.redesign-audience-panel li > p {
+  font-size: 16px;
+}
+
+.redesign-overview__content > p,
+.redesign-why-content > p {
+  font-size: 18px;
+}
+
 .redesign-why__cta {
   display: flex;
   width: fit-content;
@@ -3036,6 +3044,15 @@ h2 {
   padding-inline: 44px;
   border-radius: 18px;
   font-size: 1.35rem;
+}
+
+.redesign-why-cta-wrap {
+  padding: 44px 20px 56px;
+  background: #fff;
+}
+
+.redesign-why-cta-wrap .redesign-why__cta {
+  margin: 0 auto;
 }
 
 .redesign-founders {
@@ -3206,7 +3223,7 @@ h2 {
   }
 
   .redesign-hero .redesign-section__inner {
-    padding: 20px 0 16px;
+    padding: 20px 0 0;
   }
 
   .redesign-hero h1 {
@@ -3238,15 +3255,15 @@ h2 {
 
   .redesign-overview .redesign-section__inner,
   .redesign-why-section .redesign-section__inner {
-    padding: 37px 0 92px;
+    padding: 16px 0 37px;
   }
 
   .redesign-overview .redesign-section__inner {
-    padding-bottom: 46px;
+    padding-bottom: 37px;
   }
 
   .redesign-why-section .redesign-section__inner {
-    padding-bottom: 46px;
+    padding-bottom: 37px;
   }
 
   .redesign-founders__inner {
@@ -3261,7 +3278,7 @@ h2 {
   }
 
   .redesign-audience .redesign-section__inner {
-    padding: 26px 0 32px;
+    padding: 8px 0 26px;
   }
 
   .redesign-audience-panels {

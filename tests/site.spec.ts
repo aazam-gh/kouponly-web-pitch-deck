@@ -37,7 +37,7 @@ test('keeps the only landing-page actions visible', async ({ page }) => {
     page.locator('.redesign-header').getByRole('link', { name: 'Join the waitlist' }),
   ).toHaveAttribute('href', '/waitlist')
   await expect(
-    page.locator('#why').getByRole('link', { name: 'Join the waitlist' }),
+    page.locator('.redesign-why-cta-wrap').getByRole('link', { name: 'Join the waitlist' }),
   ).toHaveAttribute('href', '/waitlist')
   await expect(page.getByRole('link', { name: 'Meet the founders' })).toHaveAttribute(
     'href',

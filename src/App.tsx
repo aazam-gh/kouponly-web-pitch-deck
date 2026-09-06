@@ -1377,12 +1377,14 @@ function StudentHome() {
                   student life, at the very beginning of their journey.
                 </span>
               </AnimatedText>
-              <a className="redesign-why__cta redesign-footer__cta" href="/waitlist">
-                <AnimatedText as="span">Join the waitlist</AnimatedText>
-              </a>
             </div>
           </div>
         </section>
+        <div className="redesign-why-cta-wrap">
+          <a className="redesign-why__cta redesign-footer__cta" href="/waitlist">
+            <AnimatedText as="span">Join the waitlist</AnimatedText>
+          </a>
+        </div>
       </main>
 
       <footer className="redesign-footer">
