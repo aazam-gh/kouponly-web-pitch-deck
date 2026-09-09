@@ -2695,6 +2695,14 @@ h2 {
   font-family: var(--redesign-font);
 }
 
+/* Keep mobile rubber-band overscroll on the public light page from revealing the
+   dark legacy app background in Chrome or Safari. */
+html:has(.redesign-home),
+body:has(.redesign-home),
+#root:has(.redesign-home) {
+  background: #f4f4ef;
+}
+
 .redesign-header {
   position: sticky;
   z-index: 20;
@@ -3061,17 +3069,19 @@ h2 {
 
 .redesign-why__cta {
   display: flex;
-  flex: 1 1 0;
-  width: 100%;
-  min-width: 0;
-  min-height: clamp(48px, 4vw, 56px);
-  padding: 0 clamp(14px, 2.2vw, 28px);
+  flex: 0 0 auto;
+  width: auto;
+  min-width: max-content;
+  min-height: clamp(56px, 5vw, 64px);
+  padding: clamp(10px, 1.2vw, 16px) clamp(14px, 2.2vw, 28px);
   border-radius: 999px;
-  font-size: clamp(0.78rem, calc(0.68rem + 0.5vw), 1rem);
+  font-size: clamp(1.5rem, calc(1.35rem + 0.65vw), 1.7rem);
+  white-space: nowrap;
 }
 
 .redesign-why-cta-wrap {
   padding: 0 20px 56px;
+  overflow-x: hidden;
   background: var(--lime);
 }
 
@@ -3284,9 +3294,22 @@ h2 {
   }
 
   .redesign-why__cta {
-    min-height: 60px;
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    min-height: 72px;
+    padding-block: 16px;
     padding-inline: clamp(28px, 2.4vw, 36px);
-    font-size: clamp(1rem, calc(0.8rem + 0.5vw), 1.15rem);
+    font-size: clamp(1.5rem, calc(1.1rem + 0.65vw), 1.75rem);
+  }
+}
+
+@media (min-width: 721px) and (max-width: 1023px) {
+  .redesign-why__cta {
+    flex: 1 1 0;
+    width: 100%;
+    min-width: 0;
+    white-space: nowrap;
   }
 }
 
@@ -3460,7 +3483,19 @@ h2 {
   }
 
   .redesign-why__cta {
+    flex: 1 1 0;
+    width: 100%;
     min-width: 0;
+    min-height: 72px;
+    padding-inline: 10px;
+    line-height: 1.05;
+    text-align: center;
+    white-space: normal;
+  }
+
+  .redesign-why-cta-group {
+    width: min(100%, 640px);
+    margin-inline: auto;
   }
 }
 
@@ -3494,8 +3529,8 @@ h2 {
 
   .redesign-header__cta {
     min-height: 40px;
-    padding: 0 8px;
-    font-size: 0.6rem;
+    padding: 0 12px;
+    font-size: 0.68rem;
   }
 
   .redesign-header__actions {
@@ -3525,6 +3560,7 @@ h2 {
 
   .redesign-why__cta.redesign-footer__cta {
     padding-inline: 14px;
+    font-size: clamp(1.5rem, calc(1.35rem + 0.65vw), 1.7rem);
   }
 }
 
