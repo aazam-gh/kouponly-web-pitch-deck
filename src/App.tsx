@@ -307,15 +307,17 @@ function FounderProfile({ founder, number }: { founder: Founder; number: number 
       className="founder-profile"
     >
       <div className="founder-profile__identity">
-        <a
-          className="founder-profile__image-link"
-          href={founder.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`View ${founder.fullName} on LinkedIn`}
-        >
+        <div className="founder-profile__portrait">
           <img src={`/deck-assets/supplied/${founder.id}.webp`} alt={founder.name} />
-        </a>
+          <a
+            className="founder-profile__linkedin"
+            href={founder.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+        </div>
         <div>
           <p className="kicker">{founder.role}</p>
           <h2>{founder.focus}</h2>
@@ -711,7 +713,7 @@ function WaitlistPage() {
           <Brand />
         </a>
         <a className="waitlist-header__back" href="/">
-          Back to Kouponly <span aria-hidden="true">↗</span>
+          Back to Kouponly
         </a>
       </header>
       <main className="waitlist-main">
@@ -957,6 +959,64 @@ function PrivacyPage() {
               For privacy questions, contact{' '}
               <a href="mailto:info@kouponly.in">info@kouponly.in</a>. We may update this
               policy as the product evolves, and will post the current version here.
+            </p>
+          </section>
+        </div>
+      </main>
+      <footer className="privacy-footer">
+        <span>© 2026 Kouponly</span>
+        <a href="/waitlist">Join the waitlist</a>
+      </footer>
+    </div>
+  )
+}
+
+function TermsPage() {
+  return (
+    <div className="privacy-page">
+      <header className="privacy-header">
+        <a className="site-logo" href="/" aria-label="Kouponly home">
+          <Brand />
+        </a>
+        <a className="waitlist-header__back" href="/">
+          Back to Kouponly
+        </a>
+      </header>
+      <main className="privacy-main">
+        <p className="kicker">Terms and Conditions</p>
+        <h1>Simple terms for using Kouponly.</h1>
+        <p className="privacy-lede">Effective 15 August 2026</p>
+        <div className="privacy-content">
+          <section>
+            <h2>Using Kouponly</h2>
+            <p>
+              Kouponly helps students discover relevant offers, experiences, and
+              opportunities. By using this site, you agree to use it lawfully and not to
+              misuse, disrupt, or attempt to gain unauthorised access to any part of it.
+            </p>
+          </section>
+          <section>
+            <h2>Waitlist information</h2>
+            <p>
+              Joining the waitlist does not guarantee access, membership, or availability
+              of any offer. Launch timing, eligibility, and availability may change as
+              Kouponly develops.
+            </p>
+          </section>
+          <section>
+            <h2>Offers and third-party services</h2>
+            <p>
+              Offers, events, and services may be provided by third parties. Their terms,
+              availability, and fulfilment are their responsibility. Links to external
+              platforms are provided for convenience and are governed by those platforms’
+              own terms.
+            </p>
+          </section>
+          <section>
+            <h2>Changes and contact</h2>
+            <p>
+              We may update these terms as the product evolves. For questions about these
+              terms, contact <a href="mailto:info@kouponly.in">info@kouponly.in</a>.
             </p>
           </section>
         </div>
@@ -1246,9 +1306,14 @@ function StudentHome() {
         <a className="redesign-header__logo" href="#hero" aria-label="Kouponly home">
           <Brand dark />
         </a>
-        <a className="redesign-header__cta" href="/waitlist">
-          <AnimatedText as="span">Join the waitlist</AnimatedText>
-        </a>
+        <nav className="redesign-header__actions" aria-label="Primary navigation">
+          <a className="redesign-header__cta redesign-header__cta--secondary" href="/founders">
+            <AnimatedText as="span">Meet the founders</AnimatedText>
+          </a>
+          <a className="redesign-header__cta" href="/waitlist">
+            <AnimatedText as="span">Join the waitlist</AnimatedText>
+          </a>
+        </nav>
       </header>
 
       <main id="main-content">
@@ -1262,13 +1327,13 @@ function StudentHome() {
               as="h1"
               id="hero-title"
               className="redesign-hero__title"
-              ariaLabel="Bridging the gap between Brands and Gen Z."
+              ariaLabel="Bridging the gap between Brands & Gen-Z."
             >
               <span className="hero-bridge">
                 <span>Bridging</span> <span>the gap</span> <span>between</span>
               </span>
               <span className="hero-audience">
-                <span>Brands</span> <span>and</span> <span>Gen Z.</span>
+                <span>Brands</span> <span>&amp;</span> <span>Gen-Z.</span>
               </span>
             </AnimatedText>
           </div>
@@ -1281,11 +1346,11 @@ function StudentHome() {
         >
           <div className="redesign-section__inner">
             <AnimatedText as="div" className="redesign-section__label">01</AnimatedText>
-            <div className="redesign-overview__content redesign-scroll-reveal">
+            <div className="redesign-overview__content">
               <AnimatedText as="h2" id="what-title">What is Kouponly?</AnimatedText>
               <AnimatedText as="p">
-                Kouponly is a platform that connects students and businesses in India by
-                providing meaningful value to both parties.
+                A Platform built to bridge the gap between students and businesses in India,
+                where students grow, while businesses engage with the next generation.
               </AnimatedText>
             </div>
           </div>
@@ -1308,21 +1373,29 @@ function StudentHome() {
                     </div>
                   </header>
                   <ul>
-                    <li>
+                    <li className="redesign-scroll-reveal redesign-audience-item-reveal">
                       <AnimatedText as="span">Save</AnimatedText>
-                      <AnimatedText as="p">Get access to meaningful discounts.</AnimatedText>
+                      <AnimatedText as="p">
+                        Make student life more affordable with exclusive offers and benefits.
+                      </AnimatedText>
                     </li>
-                    <li>
+                    <li className="redesign-scroll-reveal redesign-audience-item-reveal">
                       <AnimatedText as="span">Earn</AnimatedText>
-                      <AnimatedText as="p">Take part in active campaigns and activations.</AnimatedText>
+                      <AnimatedText as="p">
+                        Turn your time, creativity, and influence into real earning opportunities.
+                      </AnimatedText>
                     </li>
-                    <li>
+                    <li className="redesign-scroll-reveal redesign-audience-item-reveal">
                       <AnimatedText as="span">Discover</AnimatedText>
-                      <AnimatedText as="p">Find what’s near you, from concerts and workshops to classes.</AnimatedText>
+                      <AnimatedText as="p">
+                        Find experiences, events, workshops, communities, and things worth showing up for.
+                      </AnimatedText>
                     </li>
-                    <li>
+                    <li className="redesign-scroll-reveal redesign-audience-item-reveal">
                       <AnimatedText as="span">Grow</AnimatedText>
-                      <AnimatedText as="p">Access real opportunities and internships in your field.</AnimatedText>
+                      <AnimatedText as="p">
+                        Build experience through internships, gigs, projects, and career opportunities.
+                      </AnimatedText>
                     </li>
                   </ul>
                 </article>
@@ -1333,23 +1406,27 @@ function StudentHome() {
                     </div>
                   </header>
                   <ul>
-                    <li>
-                      <AnimatedText as="span">Access</AnimatedText>
+                    <li className="redesign-scroll-reveal redesign-audience-item-reveal">
+                      <AnimatedText as="span">Reach</AnimatedText>
                       <AnimatedText as="p">
-                        Reach a community of verified students directly through Kouponly.
+                        Connect directly with a verified and highly relevant student audience.
                       </AnimatedText>
                     </li>
-                    <li>
-                      <AnimatedText as="span">Acquire</AnimatedText>
-                      <AnimatedText as="p">Acquire new customers through relevant student campaigns.</AnimatedText>
+                    <li className="redesign-scroll-reveal redesign-audience-item-reveal">
+                      <AnimatedText as="span">Convert</AnimatedText>
+                      <AnimatedText as="p">
+                        Turn student attention into visits, trials, purchases, and new customers.
+                      </AnimatedText>
                     </li>
-                    <li>
+                    <li className="redesign-scroll-reveal redesign-audience-item-reveal">
                       <AnimatedText as="span">Engage</AnimatedText>
-                      <AnimatedText as="p">Build lasting relationships with verified students.</AnimatedText>
+                      <AnimatedText as="p">Build relationships that go beyond a single transaction.</AnimatedText>
                     </li>
-                    <li>
+                    <li className="redesign-scroll-reveal redesign-audience-item-reveal">
                       <AnimatedText as="span">Measure</AnimatedText>
-                      <AnimatedText as="p">Measure the ROI of campaigns that reach students.</AnimatedText>
+                      <AnimatedText as="p">
+                        Track engagement, conversions, and the real impact of every campaign.
+                      </AnimatedText>
                     </li>
                   </ul>
                 </article>
@@ -1368,30 +1445,64 @@ function StudentHome() {
             <div className="redesign-why-content redesign-scroll-reveal">
               <AnimatedText as="h2" id="why-title">Why?</AnimatedText>
               <AnimatedText as="p">
-                <span>
-                  Students are the future of the country: the next decision-makers, CEOs,
-                  founders, and business leaders.
-                </span>
-                <span className="redesign-why__support">
-                  We’re building Kouponly to support them when they need it most, during
-                  student life, at the very beginning of their journey.
-                </span>
+                Students aren’t just tomorrow’s customers. They’re the future doctors who will
+                care for us, the engineers who will build around us, and the entrepreneurs who
+                will create what does not yet exist.
+              </AnimatedText>
+              <AnimatedText as="p">
+                They’re the educators who will shape generations, the creators who will influence
+                culture, and the leaders who will make decisions that affect us all. Their
+                ambitions today will become the world we live in tomorrow.
               </AnimatedText>
             </div>
           </div>
+          <div className="redesign-why-cta-wrap">
+            <div className="redesign-why-cta-group">
+              <a
+                className="redesign-why__cta redesign-footer__cta redesign-why__cta--waitlist"
+                href="/waitlist"
+              >
+                <AnimatedText as="span">Join the waitlist</AnimatedText>
+              </a>
+              <a className="redesign-why__cta redesign-footer__cta" href="/founders">
+                <AnimatedText as="span">Meet the founders</AnimatedText>
+              </a>
+            </div>
+          </div>
         </section>
-        <div className="redesign-why-cta-wrap">
-          <a className="redesign-why__cta redesign-footer__cta" href="/waitlist">
-            <AnimatedText as="span">Join the waitlist</AnimatedText>
-          </a>
-        </div>
       </main>
+
+      <section
+        id="contact"
+        className="redesign-section redesign-contact-section"
+        aria-labelledby="contact-title"
+      >
+        <div className="redesign-section__inner">
+          <AnimatedText as="div" className="redesign-section__label">04</AnimatedText>
+          <div className="redesign-contact-content redesign-scroll-reveal">
+            <AnimatedText as="h2" id="contact-title">
+              Let’s build the student ecosystem together.
+            </AnimatedText>
+            <AnimatedText as="p">
+              Questions, partnerships, or just want to say hello? Reach us at
+            </AnimatedText>
+            <a className="redesign-contact__email" href="mailto:info@kouponly.in">
+              info@kouponly.in
+            </a>
+          </div>
+        </div>
+      </section>
 
       <footer className="redesign-footer">
         <Brand dark />
-        <a className="redesign-footer__cta" href="/founders">
-          <AnimatedText as="span">Meet the founders</AnimatedText>
-        </a>
+        <nav className="redesign-footer__links" aria-label="Legal links">
+          <a className="redesign-footer__link" href="/privacy">
+            Privacy Policy
+          </a>
+          <a className="redesign-footer__link" href="/terms">
+            Terms and Conditions
+          </a>
+        </nav>
       </footer>
     </div>
   )
@@ -1424,22 +1535,24 @@ function FoundersPage() {
             <div className="redesign-founders__grid">
               {founders.map((founder) => (
                 <article key={founder.id} className="redesign-founder-card">
-                  <a
-                    className="redesign-founder-card__image"
-                    href={founder.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`View ${founder.fullName} on LinkedIn`}
-                  >
+                  <div className="redesign-founder-card__image">
                     <img
                       src={`/deck-assets/supplied/${founder.id}.webp`}
                       alt={founder.name}
                     />
-                  </a>
+                  </div>
                   <div className="redesign-founder-card__body">
                     <p>{founder.role}</p>
                     <h3>{founder.fullName}</h3>
                     <span>{founder.focus}</span>
+                    <a
+                      className="redesign-founder-card__linkedin"
+                      href={founder.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      LinkedIn
+                    </a>
                     <ul className="redesign-founder-card__achievements">
                       {founder.achievements.map((achievement) => (
                         <li key={achievement}>{achievement}</li>
@@ -1745,7 +1858,8 @@ function useSectionNavigation() {
       scrollToHash(hash, reducedMotion ? 'auto' : 'smooth')
     }
 
-    const handleHashChange = () => scrollToHash(window.location.hash, 'auto')
+    const handleHashChange = () =>
+      scrollToHash(window.location.hash, reducedMotion ? 'auto' : 'smooth')
 
     document.addEventListener('click', handleInternalLink)
     window.addEventListener('scroll', queueUpdate, { passive: true })
@@ -1806,6 +1920,13 @@ export default function App() {
     window.location.pathname === '/privacy/'
   ) {
     return <PrivacyPage />
+  }
+
+  if (
+    window.location.pathname === '/terms' ||
+    window.location.pathname === '/terms/'
+  ) {
+    return <TermsPage />
   }
 
   return <StudentHome />

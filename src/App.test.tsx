@@ -7,41 +7,50 @@ describe('Kouponly student ecosystem home', () => {
     const { container } = render(<App />)
     const sections = container.querySelectorAll('.redesign-section')
 
-    expect(sections).toHaveLength(4)
+    expect(sections).toHaveLength(5)
     expect(sections[0]).toHaveAttribute('id', 'hero')
     expect(sections[1]).toHaveAttribute('id', 'what-is-it')
     expect(sections[2]).toHaveAttribute('id', 'who-is-it-for')
     expect(sections[3]).toHaveAttribute('id', 'why')
+    expect(sections[4]).toHaveAttribute('id', 'contact')
   })
 
   it('publishes the requested product narrative', () => {
     render(<App />)
 
     expect(
-      screen.getByRole('heading', { name: 'Bridging the gap between Brands and Gen Z.' }),
+      screen.getByRole('heading', { name: 'Bridging the gap between Brands & Gen-Z.' }),
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'What is Kouponly?' })).toBeInTheDocument()
     expect(
       screen.getByText(
-        'Kouponly is a platform that connects students and businesses in India by providing meaningful value to both parties.',
+        'A Platform built to bridge the gap between students and businesses in India, where students grow, while businesses engage with the next generation.',
       ),
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Who is it for?' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Students' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Vendors' })).toBeInTheDocument()
     expect(screen.getByText('Save')).toBeInTheDocument()
-    expect(screen.getByText('Access')).toBeInTheDocument()
+    expect(screen.getByText('Reach')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Why?' })).toBeInTheDocument()
     expect(
       screen.getByText(
-        'Students are the future of the country: the next decision-makers, CEOs, founders, and business leaders.',
+        'Students aren’t just tomorrow’s customers. They’re the future doctors who will care for us, the engineers who will build around us, and the entrepreneurs who will create what does not yet exist.',
       ),
     ).toBeInTheDocument()
     expect(
       screen.getByText(
-        'We’re building Kouponly to support them when they need it most, during student life, at the very beginning of their journey.',
+        'They’re the educators who will shape generations, the creators who will influence culture, and the leaders who will make decisions that affect us all. Their ambitions today will become the world we live in tomorrow.',
       ),
     ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Let’s build the student ecosystem together.' }),
+    ).toBeInTheDocument()
+    const contactLinks = screen.getAllByRole('link', { name: 'info@kouponly.in' })
+    expect(contactLinks).toHaveLength(1)
+    contactLinks.forEach((link) =>
+      expect(link).toHaveAttribute('href', 'mailto:info@kouponly.in'),
+    )
     expect(screen.queryByRole('img')).not.toBeInTheDocument()
   })
 
@@ -51,9 +60,16 @@ describe('Kouponly student ecosystem home', () => {
     const waitlistLinks = screen.getAllByRole('link', { name: 'Join the waitlist' })
     expect(waitlistLinks).toHaveLength(2)
     waitlistLinks.forEach((link) => expect(link).toHaveAttribute('href', '/waitlist'))
-    expect(screen.getByRole('link', { name: 'Meet the founders' })).toHaveAttribute(
+    const founderLinks = screen.getAllByRole('link', { name: 'Meet the founders' })
+    expect(founderLinks).toHaveLength(2)
+    founderLinks.forEach((link) => expect(link).toHaveAttribute('href', '/founders'))
+    expect(screen.getByRole('link', { name: 'Privacy Policy' })).toHaveAttribute(
       'href',
-      '/founders',
+      '/privacy',
+    )
+    expect(screen.getByRole('link', { name: 'Terms and Conditions' })).toHaveAttribute(
+      'href',
+      '/terms',
     )
   })
 
@@ -211,6 +227,17 @@ describe('Kouponly student ecosystem home', () => {
       'href',
       '/waitlist',
     )
+
+    window.history.replaceState(null, '', '/')
+  })
+
+  it('renders terms and conditions at its stable route', () => {
+    window.history.replaceState(null, '', '/terms')
+
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: 'Simple terms for using Kouponly.' })).toBeInTheDocument()
+    expect(screen.getByText('Waitlist information')).toBeInTheDocument()
 
     window.history.replaceState(null, '', '/')
   })

@@ -28,9 +28,15 @@
 
 html {
   color-scheme: light;
-  scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-height) + 20px);
   background: var(--ink);
+}
+
+html,
+body,
+.site-nav,
+.student-header__nav {
+  scroll-behavior: smooth;
 }
 
 body {
@@ -994,17 +1000,16 @@ h3 {
   border-radius: 20px;
 }
 
-.founder-profile__image-link {
-  display: block;
-  border-radius: 20px;
+.founder-profile__linkedin {
+  display: inline-block;
+  margin-top: 14px;
+  color: inherit;
+  font-weight: 700;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
-.founder-profile__image-link:focus-visible {
-  outline: 3px solid var(--lime);
-  outline-offset: 5px;
-}
-
-.founder-profile__identity > div {
+.founder-profile__identity > div:not(.founder-profile__portrait) {
   margin-top: 30px;
 }
 
@@ -2481,7 +2486,7 @@ h3 {
     gap: 24px;
   }
 
-  .founder-profile__identity > div {
+  .founder-profile__identity > div:not(.founder-profile__portrait) {
     margin: 0;
   }
 
