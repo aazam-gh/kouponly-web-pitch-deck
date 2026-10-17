@@ -37,8 +37,17 @@ Build the static site with:
 npm run build
 ```
 
-Deploy `dist/` to the Cloudflare Pages project
-`kouponly-web-pitch-deck`. Security and caching policies are defined in
+The production project is `kouponly-in` in the Cloudflare account
+`info@kouponly.in` (`564a3bcc2893813f1333549a6d2516f1`). Deploy with the
+`kouponly` Wrangler auth profile:
+
+```bash
+CLOUDFLARE_ACCOUNT_ID=564a3bcc2893813f1333549a6d2516f1 npx wrangler pages deploy dist --project-name kouponly-in --profile kouponly
+```
+
+This project uses direct uploads; deployments are manual. The old
+`kouponly-web-pitch-deck` project redirects to the new site and has automatic
+Git deployments disabled. Security and caching policies are defined in
 `public/_headers`.
 
 ## Waitlist backend
@@ -57,21 +66,22 @@ Before the first production deployment:
 
 1. Create a D1 database, for example `kouponly-waitlist`.
 2. Apply every migration in `migrations/` to that database.
-3. In Cloudflare Pages, open `kouponly-web-pitch-deck` > Settings > Bindings and add
+3. In Cloudflare Pages, open `kouponly-in` > Settings > Bindings and add
    the D1 database as `WAITLIST_DB` in both Preview and Production.
 4. Add these Pages **secrets** in both Preview and Production:
    - `ADMIN_EMAIL`: the one administrator email address.
    - `ADMIN_PASSWORD`: a long, unique password.
    - `ADMIN_SESSION_SECRET`: a random 32+ character signing secret.
+   - `TURNSTILE_SECRET_KEY`: the secret for the widget whose public site key is in `src/App.tsx`.
 5. Redeploy the site. Pages detects the root `functions/` directory automatically.
 
 The dashboard uses an HttpOnly, same-site session cookie that expires after 24 hours.
 Its data endpoint requires that session for every request; the browser never receives
 the D1 binding or administrator secrets.
 
-Use a separate preview database so test entries do not affect the live counter. Add a
-Cloudflare Turnstile site key and server-side validation before promoting the waitlist
-to a public campaign.
+Use a separate preview database so test entries do not affect the live counter.
+Allow the site's hostnames in the configured Turnstile widget; signup requires
+server-side Turnstile verification.
 
 ## Typography
 

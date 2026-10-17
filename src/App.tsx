@@ -13,7 +13,7 @@ import {
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
 const totalSections = 10
-const TURNSTILE_SITE_KEY = '0x4AAAAAAEEg3HHvHgQf9Z5K'
+const TURNSTILE_SITE_KEY = '0x4AAAAAAFSnYhXbadK8llya'
 declare global {
   interface Window {
     turnstile?: {
@@ -536,6 +536,7 @@ const countries: Country[] = [
 ]
 
 function WaitlistPage() {
+  const [termsOpen, setTermsOpen] = useState(false)
   const [count, setCount] = useState<number | null>(null)
   const [status, setStatus] = useState<WaitlistStatus>('idle')
   const [message, setMessage] = useState('')
@@ -545,6 +546,15 @@ function WaitlistPage() {
   const [localPhone, setLocalPhone] = useState('')
   const turnstileContainerRef = useRef<HTMLDivElement>(null)
   const turnstileWidgetIdRef = useRef<string | null>(null)
+
+  useEffect(() => {
+    if (!termsOpen) return
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setTermsOpen(false)
+    }
+    window.addEventListener('keydown', closeOnEscape)
+    return () => window.removeEventListener('keydown', closeOnEscape)
+  }, [termsOpen])
 
   useEffect(() => {
     let active = true
@@ -885,6 +895,61 @@ function WaitlistPage() {
           )}
         </section>
       </main>
+      <div className="waitlist-terms">
+        <section
+          id="waitlist-terms-panel"
+          className="waitlist-terms__panel"
+          aria-labelledby="waitlist-terms-title"
+          hidden={!termsOpen}
+        >
+          <div className="waitlist-terms__heading">
+            <h2 id="waitlist-terms-title">
+              Kouponly Giveaway – Terms &amp; Conditions
+            </h2>
+            <button
+              type="button"
+              aria-label="Close terms and conditions"
+              onClick={() => setTermsOpen(false)}
+            >
+              ×
+            </button>
+          </div>
+          <ol>
+            <li>
+              <strong>Giveaway Period:</strong> The giveaway is valid only for the first
+              month from the official launch date of the Kouponly waitlist.
+            </li>
+            <li>
+              <strong>Minimum Participation Requirement:</strong> The giveaway will only
+              be conducted if the Kouponly waitlist reaches 15,000 registered users
+              within the first month.
+            </li>
+            <li>
+              <strong>Cancellation Condition:</strong> If the waitlist does not reach
+              15,000 registered users by the end of the first month, the giveaway will
+              be automatically cancelled and declared invalid.
+            </li>
+            <li>
+              <strong>No Extension:</strong> Registrations received after the
+              first-month deadline will not count towards the giveaway target. The
+              giveaway will not be extended beyond the specified period.
+            </li>
+            <li>
+              <strong>Prize Distribution:</strong> Prizes will only be awarded if the
+              minimum participation requirement is met within the specified timeframe.
+            </li>
+          </ol>
+        </section>
+        <button
+          className="waitlist-terms__toggle"
+          type="button"
+          aria-expanded={termsOpen}
+          aria-controls="waitlist-terms-panel"
+          onClick={() => setTermsOpen((open) => !open)}
+        >
+          Terms &amp; Conditions
+        </button>
+      </div>
       <footer className="waitlist-footer">
         <span>kouponly</span>
         <span className="waitlist-footer__links">

@@ -2124,6 +2124,86 @@ h3 {
   text-transform: uppercase;
 }
 
+.waitlist-terms {
+  position: fixed;
+  right: max(24px, calc((100vw - 1320px) / 2));
+  bottom: 20px;
+  z-index: 10;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.waitlist-terms__toggle {
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(18, 2, 4, 0.82);
+  font: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+  backdrop-filter: blur(12px);
+}
+
+.waitlist-terms__toggle:hover,
+.waitlist-terms__toggle:focus-visible {
+  color: #fff;
+  border-color: rgba(189, 255, 82, 0.65);
+  outline: none;
+}
+
+.waitlist-terms__panel {
+  width: min(420px, calc(100vw - 32px));
+  max-height: min(70vh, 560px);
+  overflow-y: auto;
+  margin-bottom: 10px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 16px;
+  color: rgba(255, 255, 255, 0.78);
+  background: rgba(24, 5, 8, 0.97);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.38);
+  font-size: 0.78rem;
+  line-height: 1.55;
+  backdrop-filter: blur(18px);
+}
+
+.waitlist-terms__heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.waitlist-terms__heading h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 0.86rem;
+  line-height: 1.35;
+}
+
+.waitlist-terms__heading button {
+  flex: 0 0 auto;
+  padding: 0 3px;
+  border: 0;
+  color: rgba(255, 255, 255, 0.7);
+  background: transparent;
+  font: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.waitlist-terms__panel ol {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.waitlist-terms__panel li + li {
+  margin-top: 8px;
+}
+
 .waitlist-footer__links {
   display: flex;
   gap: 18px;
