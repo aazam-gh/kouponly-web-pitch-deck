@@ -50,6 +50,39 @@ This project uses direct uploads; deployments are manual. The old
 Git deployments disabled. Security and caching policies are defined in
 `public/_headers`.
 
+## QR download link
+
+Use `https://kouponly.in/download` as the permanent QR destination. The Pages
+Function can redirect recognized iPhones/iPads to the App Store and Android
+devices to Google Play when those URLs are configured. The Android APK takes
+precedence over the Google Play redirect. The download page shows the APK button
+when the APK URL is configured and a waitlist prompt when it is unavailable.
+
+For direct Android downloads, attach the Play-signed universal APK as
+`Kouponly.apk` to an `android-v<version>-<build>` release in `aazam-gh/Kouponlyappv3`.
+Set `vars.ANDROID_APK_URL` to the public release asset URL.
+
+For launch:
+
+1. Verify each public listing belongs to Kouponly and is installable in the target
+   countries, using a regular store account outside internal testing/TestFlight.
+2. Set `vars.APP_STORE_URL` to the canonical HTTPS `apps.apple.com/.../app/.../id...`
+   URL and `vars.GOOGLE_PLAY_URL` to
+   `https://play.google.com/store/apps/details?id=com.kouponly.app`. Leave any
+   unreleased platform empty. Tracking parameters and arbitrary destinations are
+   intentionally rejected. Keep URLs in this config, since deployments use it as
+   the source of truth.
+3. Build and deploy to the existing `kouponly-in` Pages project. Use its production
+   branch (`master`) for a production deployment.
+4. Scan the QR with real iPhone and Android cameras and an in-app browser; also
+   check desktop and `/download/`. Test from the actual printed QR before a batch
+   print. The QR URL stays unchanged when store links change.
+
+`npm run dev` runs Vite only and does **not** exercise Pages Functions. Test this
+endpoint with `npm run build` followed by `npx wrangler pages dev dist`.
+Opening an installed app or restoring referral
+data after installation requires a separate app-linking feature.
+
 ## Waitlist backend
 
 The `/waitlist` page uses Cloudflare Pages Functions and a D1 database. Dedicated

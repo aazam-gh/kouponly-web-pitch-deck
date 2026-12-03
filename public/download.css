@@ -1,0 +1,61 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #141414;
+  background: #fff;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
+main {
+  width: min(28rem, calc(100% - 3rem));
+  padding-block: 3rem;
+}
+
+a {
+  color: #166534;
+  text-underline-offset: 0.2em;
+}
+
+.brand {
+  display: inline-block;
+}
+
+.brand img {
+  display: block;
+  /* Offset the white padding baked into the wordmark. */
+  margin-inline-start: -7px;
+  object-fit: cover;
+  object-position: center 53%;
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+p {
+  line-height: 1.5;
+}
+
+.apk {
+  display: block;
+  padding: 1rem;
+  border-radius: 999px;
+  background: #c1ff72;
+  color: #000;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 3px solid #166534;
+  outline-offset: 4px;
+}

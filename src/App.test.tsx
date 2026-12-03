@@ -241,4 +241,34 @@ describe('Kouponly student ecosystem home', () => {
 
     window.history.replaceState(null, '', '/')
   })
+
+  it('renders support at its stable route', () => {
+    window.history.replaceState(null, '', '/support')
+
+    render(<App />)
+
+    expect(screen.getByRole('heading', { name: 'We’re here to help.' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'info@kouponly.in' })).toHaveAttribute(
+      'href',
+      'mailto:info@kouponly.in',
+    )
+
+    window.history.replaceState(null, '', '/')
+  })
+
+  it('renders the account deletion request at its stable route', () => {
+    window.history.replaceState(null, '', '/delete-account')
+
+    render(<App />)
+
+    expect(
+      screen.getByRole('heading', { name: 'Request deletion of your Kouponly account.' }),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Request account deletion at info@kouponly.in' })).toHaveAttribute(
+      'href',
+      'mailto:info@kouponly.in?subject=Delete%20my%20Kouponly%20account',
+    )
+
+    window.history.replaceState(null, '', '/')
+  })
 })

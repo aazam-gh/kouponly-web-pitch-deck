@@ -476,6 +476,8 @@ function SiteFooter() {
       <p>Investor overview · Management estimates noted throughout.</p>
       <div className="site-footer__links">
         <a href="mailto:info@kouponly.in">info@kouponly.in</a>
+        <a href="/support">Support</a>
+        <a href="/delete-account">Delete account</a>
         <a href="/privacy">Privacy policy</a>
         <a href="https://kouponly.com" target="_blank" rel="noopener noreferrer">
           kouponly.com <span aria-hidden="true">↗</span>
@@ -975,7 +977,7 @@ function PrivacyPage() {
       <main className="privacy-main">
         <p className="kicker">Privacy policy</p>
         <h1>Your information, plainly explained.</h1>
-        <p className="privacy-lede">Effective 15 August 2026</p>
+        <p className="privacy-lede">Updated 3 December 2026</p>
         <div className="privacy-content">
           <section>
             <h2>What we collect</h2>
@@ -1009,6 +1011,44 @@ function PrivacyPage() {
               follow-up communications. You can ask to access, correct, or delete your
               details, or stop receiving updates, by emailing{' '}
               <a href="mailto:info@kouponly.in">info@kouponly.in</a>.
+            </p>
+          </section>
+          <section>
+            <h2>Kouponly mobile app</h2>
+            <p>
+              Kouponly Private Limited processes account details such as your name, email,
+              phone number, date of birth, city, and profile photo, where provided. We also
+              process saved vendors and offers, referrals, redemptions, and support messages.
+              Student verification uses the school email, any student ID image you choose to
+              submit, and the review outcome. Only authorized reviewers can see submitted ID
+              images. Approved images are scheduled for deletion seven days after approval.
+              If you cancel a request, contact us to request image removal.
+            </p>
+            <p>
+              With your permission, the app uses foreground location on your device to
+              calculate nearby results. This feature does not send those coordinates to
+              Kouponly servers. For notifications, we store your device’s push token,
+              platform, and account association. When analytics are enabled, PostHog receives
+              screen names, events such as search submissions and redemptions, basic app
+              or device information, and an account identifier when you sign in. We do not
+              send the text of your search in those events or record session replays.
+            </p>
+            <p>
+              We use these details to run and secure accounts, verify student eligibility,
+              support redemptions and referrals, deliver notifications, and improve the app.
+              Our service providers include Supabase for app data, Resend for email, PostHog
+              for analytics, and Expo, Apple, and Google for notifications. Vendors receive
+              the redemption details they need to honor an offer. Kouponly accounts are for
+              people aged 18 or older.
+            </p>
+          </section>
+          <section>
+            <h2>Delete your app account or data</h2>
+            <p>
+              Open Profile Details in the app or <a href="/delete-account">request deletion online</a>.
+              We retain information only as needed for the purposes described here, including
+              security, dispute resolution, and legal requirements. Some records and backups
+              may remain for those reasons or until their normal deletion cycle.
             </p>
           </section>
           <section>
@@ -1094,6 +1134,95 @@ function TermsPage() {
   )
 }
 
+function SupportPage() {
+  return (
+    <div className="privacy-page">
+      <header className="privacy-header">
+        <a className="site-logo" href="/" aria-label="Kouponly home">
+          <Brand />
+        </a>
+        <a className="waitlist-header__back" href="/waitlist">
+          Join the waitlist
+        </a>
+      </header>
+      <main className="privacy-main">
+        <p className="kicker">Support</p>
+        <h1>We’re here to help.</h1>
+        <p className="privacy-lede">
+          Questions about Kouponly or the waitlist? Send us an email and our team will
+          get back to you.
+        </p>
+        <div className="privacy-content">
+          <section>
+            <h2>Contact our team</h2>
+            <p>
+              Email <a href="mailto:info@kouponly.in">info@kouponly.in</a> and include
+              any details that will help us understand your question.
+            </p>
+          </section>
+        </div>
+      </main>
+      <footer className="privacy-footer">
+        <span>© 2026 Kouponly</span>
+        <a href="/privacy">Privacy policy</a>
+      </footer>
+    </div>
+  )
+}
+
+function DeleteAccountPage() {
+  return (
+    <div className="privacy-page">
+      <header className="privacy-header">
+        <a className="site-logo" href="/" aria-label="Kouponly home">
+          <Brand />
+        </a>
+        <a className="waitlist-header__back" href="/privacy">
+          Privacy policy
+        </a>
+      </header>
+      <main className="privacy-main">
+        <p className="kicker">Account and data deletion</p>
+        <h1>Request deletion of your Kouponly account.</h1>
+        <div className="privacy-content">
+          <section>
+            <h2>How to request deletion</h2>
+            <p>
+              Email us from the address associated with your Kouponly account. Include
+              “Delete my Kouponly account” in the subject. We may contact you to verify
+              that you own the account before processing the request.
+            </p>
+            <p>
+              <a href="mailto:info@kouponly.in?subject=Delete%20my%20Kouponly%20account">
+                Request account deletion at info@kouponly.in
+              </a>
+            </p>
+            <p>You can also delete your account from Profile Details in the Kouponly app.</p>
+          </section>
+          <section>
+            <h2>What is deleted and what may be retained</h2>
+            <p>
+              After verifying your request, we remove your Kouponly account, profile,
+              and account-owned avatar files. You can also use the email link above to
+              request deletion of specific data, such as an uploaded student ID image.
+              We may retain redemption, referral, or security records where needed for
+              legal obligations, fraud prevention, or dispute resolution. Backups may
+              remain until their normal deletion
+              cycle. Data stored locally on your device may remain until you clear the
+              app’s storage or uninstall it. See our{' '}
+              <a href="/privacy">Privacy Policy</a> for more details.
+            </p>
+          </section>
+        </div>
+      </main>
+      <footer className="privacy-footer">
+        <span>© 2026 Kouponly</span>
+        <a href="/">Kouponly home</a>
+      </footer>
+    </div>
+  )
+}
+
 function EcosystemSection({
   number,
   label,
@@ -1169,7 +1298,8 @@ function BrandsPage() {
       <footer className="student-footer">
         <Brand dark />
         <span>
-          Questions? <a href="mailto:info@kouponly.in">info@kouponly.in</a>
+          <a href="/support">Support</a> · <a href="/delete-account">Delete account</a> · Questions?{' '}
+          <a href="mailto:info@kouponly.in">info@kouponly.in</a>
         </span>
       </footer>
     </div>
@@ -1561,6 +1691,9 @@ function StudentHome() {
       <footer className="redesign-footer">
         <Brand dark />
         <nav className="redesign-footer__links" aria-label="Legal links">
+          <a className="redesign-footer__link" href="/support">
+            Support
+          </a>
           <a className="redesign-footer__link" href="/privacy">
             Privacy Policy
           </a>
@@ -1992,6 +2125,17 @@ export default function App() {
     window.location.pathname === '/terms/'
   ) {
     return <TermsPage />
+  }
+
+  if (window.location.pathname === '/support' || window.location.pathname === '/support/') {
+    return <SupportPage />
+  }
+
+  if (
+    window.location.pathname === '/delete-account' ||
+    window.location.pathname === '/delete-account/'
+  ) {
+    return <DeleteAccountPage />
   }
 
   return <StudentHome />

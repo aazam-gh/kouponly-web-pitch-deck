@@ -3,6 +3,11 @@
   "name": "kouponly-in",
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-08-02",
+  "vars": {
+    "APP_STORE_URL": "",
+    "GOOGLE_PLAY_URL": "",
+    "ANDROID_APK_URL": "https://github.com/aazam-gh/Kouponlyappv3/releases/download/android-v1.0.2-27/Kouponly.apk",
+  },
   "d1_databases": [
     {
       "binding": "WAITLIST_DB",
